@@ -1,5 +1,5 @@
-// The pages a word shared from the app opens: word-mark.ca/w/petrichor for one word, and
-// word-mark.ca/l?w=petrichor,susurrus for a list. Only the words travel in the link, never a reader's own
+// The pages a word shared from the app opens: wordhound.ca/w/petrichor for one word, and
+// wordhound.ca/l?w=petrichor,susurrus for a list. Only the words travel in the link, never a reader's own
 // definitions or sentences, and nothing is stored.
 
 export interface SharedWord {
@@ -46,15 +46,15 @@ export function wordPage(w: SharedWord, url: string): string {
   const blocks = [
     w.origin ? `<div class="share-block"><p class="share-label">Origin</p><p>${styled(w.origin)}</p></div>` : "",
   ].join("");
-  const description = w.definition ? `${w.word}: ${plain(w.definition)}. Shared from Word-Mark.` : `${w.word}, a word shared from Word-Mark.`;
+  const description = w.definition ? `${w.word}: ${plain(w.definition)}. Shared from Wordhound.` : `${w.word}, a word shared from Wordhound.`;
   return page({
-    title: `${w.word} — Word&#8209;Mark™`,
+    title: `${w.word} — Wordhound™`,
     ogTitle: w.word,
     description,
     url,
     appArgument: url,
     body: `<div class="share-section"><div class="share-inner">
-  <span class="eyebrow">A word shared from Word&#8209;Mark</span>
+  <span class="eyebrow">A word shared from Wordhound</span>
   <h1 class="share-word">${escape(w.word)}</h1>
   ${meta ? `<p class="share-meta">${meta}</p>` : ""}
   ${w.definition ? `<p class="share-def">${styled(w.definition)}</p>` : ""}
@@ -71,13 +71,13 @@ export function listPage(words: SharedWord[], url: string): string {
     `<li><a href="/w/${encodeURIComponent(w.word)}"><span class="w">${escape(w.word)}${w.pos ? `<i>${escape(w.pos)}</i>` : ""}</span>` +
     (w.definition ? `<span class="d">${styled(w.definition)}</span>` : "") + `</a></li>`).join("");
   return page({
-    title: `${heading} — Word&#8209;Mark™`,
+    title: `${heading} — Wordhound™`,
     ogTitle: heading,
-    description: words.slice(0, 8).map((w) => w.word).join(", ") + (n > 8 ? "…" : "") + ". Shared from Word-Mark.",
+    description: words.slice(0, 8).map((w) => w.word).join(", ") + (n > 8 ? "…" : "") + ". Shared from Wordhound.",
     url,
     appArgument: url,
     body: `<div class="share-section"><div class="share-inner">
-  <span class="eyebrow">Words shared from Word&#8209;Mark</span>
+  <span class="eyebrow">Words shared from Wordhound</span>
   <h1 class="share-word share-word-list">${heading}</h1>
   <ul class="share-list">${items}</ul>
 </div></div>
@@ -87,12 +87,12 @@ ${cta(n === 1 ? "Add it to my words" : `Add all ${n} to my words`)}`,
 
 export function notFoundPage(): string {
   return page({
-    title: "Word not found — Word&#8209;Mark™",
-    ogTitle: "Word-Mark",
+    title: "Word not found — Wordhound™",
+    ogTitle: "Wordhound",
     description: "A vocabulary bookmark for the words you meet in books.",
-    url: "https://word-mark.ca/",
+    url: "https://wordhound.ca/",
     body: `<div class="share-section"><div class="share-inner">
-  <span class="eyebrow">Word&#8209;Mark</span>
+  <span class="eyebrow">Wordhound</span>
   <h1 class="share-word share-word-list">This link doesn't lead to a word</h1>
   <p class="body-text">It may have been cut short when it was shared.</p>
 </div></div>
@@ -103,11 +103,11 @@ ${cta()}`,
 /** Get-the-app for those without it; the app opens these links itself once installed. */
 function cta(addLabel?: string): string {
   const get = APP_STORE_ID && addLabel
-    ? `<a class="btn btn-solid" href="https://apps.apple.com/app/id${APP_STORE_ID}">${addLabel}</a>` : "";
+    ? `<a class="btn btn--rose" href="https://apps.apple.com/app/id${APP_STORE_ID}">${addLabel}</a>` : "";
   return `<div class="share-cta"><div class="share-inner">
   <h2>Collect the words you find in books</h2>
-  <p class="body-text">Word&#8209;Mark™ is a vocabulary bookmark for readers, writers, and thinkers. Jot down new words as you read. When you set your book down, look them up and write their meanings — this forms the first step in remembering them. The app reads your handwriting and keeps every word, so you can practise them later and welcome them into your active vocabulary.</p>
-  <div class="share-buttons">${get}<a class="btn" href="/">Discover Word&#8209;Mark</a></div>
+  <p class="body-text">Wordhound™ is a vocabulary bookmark for readers, writers, and thinkers. Jot down new words as you read. When you set your book down, look them up and write their meanings — this forms the first step in remembering them. The app reads your handwriting and keeps every word, so you can practise them later and welcome them into your active vocabulary.</p>
+  <div class="share-buttons">${get}<a class="btn" href="/">Discover Wordhound</a></div>
 </div></div>`;
 }
 
@@ -127,26 +127,28 @@ function page(p: PageParts): string {
 <link rel="canonical" href="${escape(p.url)}">
 ${banner}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Word-Mark™">
+<meta property="og:site_name" content="Wordhound™">
 <meta property="og:url" content="${escape(p.url)}">
 <meta property="og:title" content="${escape(p.ogTitle)}">
 <meta property="og:description" content="${d}">
-<meta property="og:image" content="https://word-mark.ca/og-image.png">
+<meta property="og:image" content="https://wordhound.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(p.ogTitle)}">
 <meta name="twitter:description" content="${d}">
-<meta name="twitter:image" content="https://word-mark.ca/og-image.png">
-<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Figtree:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="${FAVICON}">
+<meta name="twitter:image" content="https://wordhound.ca/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/share.css">
 </head>
 <body>
 <nav>
-  <a href="/" class="nav-logo">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 543 387.5" class="wm-mark"><path class="st0" d="${MARK}"/></svg>
-    <span class="nav-name">Word&#8209;Mark™</span>
+  <a href="/" class="nav-logo" aria-label="Wordhound home">
+    <img class="hound-mark" src="/img/hound-bold-ink.svg" alt="" width="46" height="35">
+    <span class="nav-name">WORDHOUND™</span>
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="/">Home</a></li>
@@ -160,11 +162,14 @@ ${banner}
 </nav>
 ${p.body}
 <footer>
-  <div class="footer-logo">Word&#8209;Mark™</div>
+  <div class="footer-brand">
+    <img class="hound-mark" src="/img/hound-bold-ink.svg" alt="" width="34" height="26">
+    <div class="footer-logo">WORDHOUND™</div>
+  </div>
   <ul class="footer-links">
     <li><a href="/privacy.html">Privacy</a></li>
   </ul>
-  <p class="footer-copy">© 2026 Word&#8209;Mark · Vancouver, Canada</p>
+  <p class="footer-copy">© 2026 Wordhound · Vancouver, Canada</p>
 </footer>
 <script>
 function toggleNav() {
@@ -178,6 +183,3 @@ function toggleNav() {
 </body>
 </html>`;
 }
-
-const MARK = "M537,25L509.5,0l-125.5,146.5L271.5,14.5l-112.5,132L33.5,0,6,25l133.5,157L0,358.5l30.5,26.5,116-145,125,147.5,125-147.5,116,145,30.5-26.5-139.5-176.5L537,25ZM271.5,74.5l105.5,123.5-105.5,124.5-105.5-124.5,105.5-123.5ZM530.5,357.5l-18,13-116-145-125,148-125-148L30.5,370.5l-18-13,133.5-168,125.5,147,125.5-147,133.5,168Z";
-const FAVICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDMgMzg3LjUiPjxwYXRoIGZpbGw9IiMxYTE4MTQiIGQ9Ik01MzcsMjVMNTA5LjUsMGwtMTI1LjUsMTQ2LjVMMjcxLjUsMTQuNWwtMTEyLjUsMTMyTDMzLjUsMCw2LDI1bDEzMy41LDE1N0wwLDM1OC41bDMwLjUsMjYuNSwxMTYtMTQ1LDEyNSwxNDcuNSwxMjUtMTQ3LjUsMTE2LDE0NSwzMC41LTI2LjUtMTM5LjUtMTc2LjVMNTM3LDI1Wk0yNzEuNSw3NC41bDEwNS41LDEyMy41LTEwNS41LDEyNC41LTEwNS41LTEyNC41LDEwNS41LTEyMy41Wk01MzAuNSwzNTcuNWwtMTgsMTMtMTE2LTE0NS0xMjUsMTQ4LTEyNS0xNDhMMzAuNSwzNzAuNWwtMTgtMTMsMTMzLjUtMTY4LDEyNS41LDE0NywxMjUuNS0xNDcsMTMzLjUsMTY4WiIvPjwvc3ZnPg==";

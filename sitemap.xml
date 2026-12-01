@@ -1,28 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://word-mark.ca/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://word-mark.ca/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://word-mark.ca/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://word-mark.ca/stocklist</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://word-mark.ca/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://wordhound.ca/</loc></url>
+  <url><loc>https://wordhound.ca/about</loc></url>
+  <url><loc>https://wordhound.ca/stocklist</loc></url>
+  <url><loc>https://wordhound.ca/contact</loc></url>
+  <url><loc>https://wordhound.ca/privacy</loc></url>
 </urlset>
