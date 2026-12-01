@@ -13,15 +13,22 @@ test("the word bank's Markdown becomes HTML, and nothing else does", () => {
 });
 
 test("a word's page shows what it has and leaves out what it doesn't", () => {
-  const page = wordPage({ word: "petrichor", pos: "noun", definition: "The pleasant smell of rain on dry earth", ipa: "ˈpɛtrəˌkɔr" }, "https://word-mark.ca/w/petrichor");
+  const page = wordPage({ word: "petrichor", pos: "noun", definition: "The pleasant smell of rain on dry earth", ipa: "ˈpɛtrəˌkɔr" }, "https://wordhound.ca/w/petrichor");
   assert.match(page, /<h1 class="share-word">petrichor<\/h1>/);
   assert.match(page, /The pleasant smell of rain on dry earth/);
   assert.doesNotMatch(page, /Origin/);
-  assert.match(page, /<link rel="canonical" href="https:\/\/word-mark.ca\/w\/petrichor">/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/wordhound.ca\/w\/petrichor">/);
 });
 
 test("a list's page counts its words and links each one", () => {
-  const page = listPage([{ word: "susurrus" }, { word: "lambent" }], "https://word-mark.ca/l?w=susurrus,lambent");
+  const page = listPage([{ word: "susurrus" }, { word: "lambent" }], "https://wordhound.ca/l?w=susurrus,lambent");
   assert.match(page, /Two words, collected while reading/);
   assert.match(page, /href="\/w\/susurrus"/);
+});
+
+test("a shared word's page is in Wordhound's name and nobody else's", () => {
+  const page = wordPage({ word: "petrichor" }, "https://wordhound.ca/w/petrichor");
+  assert.match(page, /A word shared from Wordhound/);
+  assert.match(page, /href="\/share.css"/);
+  assert.doesNotMatch(page, /Word-Mark|Word&#8209;Mark|word-mark\.ca/);
 });

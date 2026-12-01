@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://word-mark.ca/sitemap.xml
+Sitemap: https://wordhound.ca/sitemap.xml

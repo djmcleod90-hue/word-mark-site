@@ -35,12 +35,12 @@ export default async (req: Request, context: Context) => {
     try { word = decodeURIComponent(word); } catch { /* already plain */ }
     word = normalize(word);
     const entry = isLookupWord(word) ? await lookUp(word, url.origin) : null;
-    return entry ? html(wordPage(entry, `https://word-mark.ca/w/${encodeURIComponent(word)}`)) : html(notFoundPage(), 404);
+    return entry ? html(wordPage(entry, `https://wordhound.ca/w/${encodeURIComponent(word)}`)) : html(notFoundPage(), 404);
   }
   const words = listWords(url.searchParams.get("w"));
   const entries = (await Promise.all(words.map((w) => lookUp(w, url.origin)))).filter((e): e is SharedWord => !!e);
   if (!entries.length) return html(notFoundPage(), 404);
-  const link = `https://word-mark.ca/l?w=${entries.map((e) => encodeURIComponent(e.word)).join(",")}`;
+  const link = `https://wordhound.ca/l?w=${entries.map((e) => encodeURIComponent(e.word)).join(",")}`;
   return html(listPage(entries, link));
 };
 

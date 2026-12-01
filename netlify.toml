@@ -1,5 +1,5 @@
 # The website's files are copied into public/ and published from there, so the app service's code
-# (netlify/), its packages (node_modules/) and settings files are never served on word-mark.ca.
+# (netlify/), its packages (node_modules/) and settings files are never served on wordhound.ca.
 [build]
   command = "mkdir -p public && rsync -a --delete --exclude public --exclude node_modules --exclude netlify --exclude scripts --exclude .git --exclude .claude --exclude .gitignore --exclude package.json --exclude package-lock.json --exclude netlify.toml --exclude tsconfig.json ./ public/"
   publish = "public"
@@ -8,7 +8,7 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Lets the app open word-mark.ca/w/… and /l links itself (Apple's universal links); Apple wants it as JSON.
+# Lets the app open wordhound.ca/w/… and /l links itself, and word-mark.ca ones while that address lasts (Apple's universal links). Apple wants it as JSON.
 [[headers]]
   for = "/.well-known/apple-app-site-association"
   [headers.values]
