@@ -12,7 +12,7 @@ const PRICES: Record<string, [number, number]> = { // US$ per million input / ou
   "claude-sonnet-5-5": [2, 10],
 };
 
-export const INSTRUCTIONS = `You transcribe handwriting from a photo of one side of a Word-Mark vocabulary bookmark. Each entry is a word the reader is learning, usually followed by a colon and the definition they wrote, over one or two lines (occasionally more). Number the entries 1, 2, 3… from the top.
+export const INSTRUCTIONS = `You transcribe handwriting from a photo of one side of a Wordhound vocabulary bookmark (the first ones were printed as Word-Mark). Each entry is a word the reader is learning, usually followed by a colon and the definition they wrote, over one or two lines (occasionally more). Number the entries 1, 2, 3… from the top.
 
 Transcribe exactly what is written. Do not improve, complete or replace the writer's definition with dictionary wording, and keep their abbreviations and punctuation.
 
