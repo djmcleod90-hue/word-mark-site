@@ -142,25 +142,14 @@ nav {
 [data-app="on"] .legend-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.6s ease, opacity 0.5s ease 0.2s, visibility 0s; }
 .legend-more-inner { min-height: 0; overflow: hidden; }
 .legend-more-inner p { margin: 0; }
-/* The app-steps switch: a large rose circle in the right margin of the page, level with the On paper / On your phone row */
-.legend { position: relative; }
-.how-more {
-  --d: clamp(5.5rem, calc((100vw - var(--max)) / 2 + var(--pad) - 3rem), 7.25rem);
-  position: absolute; top: calc(100% + 3rem + 0.75px); left: calc(100% + ((100vw - var(--max)) / 2 + var(--pad) - var(--d)) / 2);
-  width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0; padding: 0.5rem;   /* centred on the steps line: 3rem below the legend row (the line's top margin), plus half its 1.5px border */
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
-  border: 0; border-radius: 50%; background: var(--rose-fill); color: #fff;
-  font: inherit; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; text-align: center;
-  box-shadow: 0 10px 28px rgba(200, 29, 66, 0.3); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.how-more { z-index: 5; }
-.how-more:hover { transform: scale(1.05); box-shadow: 0 14px 34px rgba(200, 29, 66, 0.38); }
+/* The app-steps switch: a labelled pill under "On your phone (optional)", with a rose toggle that turns grey when the app steps are hidden. */
+.how-more { display: inline-flex; align-items: center; gap: 0.7rem; align-self: flex-start; margin: 0.25rem 0 0; padding: 0.5rem 1.1rem 0.5rem 0.7rem; border: 1.5px solid var(--rose-deep); border-radius: 999px; background: transparent; color: var(--rose-deep); font: inherit; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; text-align: left; cursor: pointer; transition: background-color 0.2s ease; }
+.how-more:hover { background: rgba(200, 29, 66, 0.08); }
 .how-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.how-more-sign { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
-.how-more-sign::before, .how-more-sign::after { content: ""; position: absolute; top: 50%; left: 50%; width: 1rem; border-top: 1.5px solid #fff; transition: transform 0.3s ease; }
-.how-more-sign::before { transform: translate(-50%, -50%); }
-.how-more-sign::after { transform: translate(-50%, -50%) rotate(90deg); }
-.how-more[aria-expanded="true"] .how-more-sign::after { transform: translate(-50%, -50%) rotate(0deg); }
+.how-more-sign { position: relative; flex: none; width: 2.1rem; height: 1.2rem; border-radius: 999px; background: var(--rose-deep); transition: background-color 0.25s ease; }
+.how-more-sign::after { content: ""; position: absolute; top: 0.15rem; left: calc(100% - 1.05rem); width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #fff; transition: left 0.25s ease; }
+.how-more[aria-expanded="false"] .how-more-sign { background: #b9b4b6; }
+.how-more[aria-expanded="false"] .how-more-sign::after { left: 0.15rem; }
 .track-label { display: block; margin-bottom: 0.6rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); }
 .track-label::before { content: ""; display: inline-block; width: 2rem; margin-right: 0.75rem; vertical-align: middle; border-top: 1.5px solid var(--ink); }
 .legend-item--phone .track-label { color: var(--rose-deep); }
@@ -185,13 +174,7 @@ nav {
 [data-app="on"] .num-off { display: none; }
 [data-app="on"] .num-on { display: inline; }
 .how-note { margin-top: 3rem; font-size: 0.82rem; font-style: italic; color: var(--ink-mute); }
-@media (max-width: 1259px) {
-  .legend-item--phone { padding-right: 9.5rem; }
-  .how-more { --d: 6.5rem; left: auto; right: 0; top: auto; bottom: 0; margin: 0; }   /* sits above the row, clear of the steps line now that the row is one line tall */
-}
 @media (max-width: 1000px) {
-  .legend-item--phone { padding-right: 0; }
-  .how-more { position: static; align-self: flex-start; margin: 1.25rem 0 0; }
   .legend { display: block; }
   .legend-item { padding-right: 0; margin-bottom: 1.75rem; }
   .line { display: block; margin-top: 2.5rem; }
@@ -228,9 +211,14 @@ nav {
 .anatomy-point { position: absolute; display: flex; align-items: flex-start; gap: 0.6rem; text-align: left; }
 .anatomy-col.is-right .anatomy-point { left: 1.5rem; }
 .anatomy-col.is-left .anatomy-point { right: 1.5rem; flex-direction: row-reverse; text-align: right; }
-.anatomy-point::after { content: ""; position: absolute; top: 0.8rem; width: 1.25rem; height: 1px; background: var(--rose); }
-.anatomy-col.is-right .anatomy-point::after { left: -1.25rem; }
-.anatomy-col.is-left .anatomy-point::after { right: -1.25rem; }
+/* The connector runs from its number to the part of the bookmark it labels (--reach is how far past the edge of the frame), and ends in a small dot. */
+.anatomy-point { --reach: 0px; }
+.anatomy-point::after { content: ""; position: absolute; top: calc(0.7rem - 0.5px); width: calc(1.25rem + var(--reach)); height: 1px; background: var(--rose); }
+.anatomy-point::before { content: ""; position: absolute; top: calc(0.7rem - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+.anatomy-col.is-right .anatomy-point::after { left: calc(-1.25rem - var(--reach)); }
+.anatomy-col.is-left .anatomy-point::after { right: calc(-1.25rem - var(--reach)); }
+.anatomy-col.is-right .anatomy-point::before { left: calc(-1.25rem - var(--reach) - 3px); }
+.anatomy-col.is-left .anatomy-point::before { right: calc(-1.25rem - var(--reach) - 3px); }
 .anatomy-point-num { flex: none; width: 1.4rem; height: 1.4rem; border: 1px solid var(--rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 500; color: var(--rose-deep); }
 .anatomy-point-text { display: block; width: 258.5px; font-size: 0.85rem; line-height: 1.6; font-weight: 300; color: var(--ink-soft); }
 .anatomy-point-text strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; color: var(--ink); }
