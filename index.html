@@ -130,12 +130,12 @@
       <span class="eyebrow">The definitive bookmark</span>
       <h2 class="section-title">Anatomy of a Wordhound</h2>
         <div class="anatomy-mobile">
-          <img src="bookmark-open.png" alt="An open bookmark, with a quote, lined space for words, binding holes and a margin column" class="anatomy-mobile-img">
+          <img src="img/bookmark-anatomy.jpg" alt="A Wordhound bookmark: the hound at the top, a quote by Henry Hazlitt, ruled lines for words, three binding holes, a margin for marginal thoughts, and a rose edge" class="anatomy-mobile-img">
           <ol class="anatomy-list">
             <li>
               <span class="anatomy-num">01</span>
-              <span class="anatomy-item-title">Bookmark title</span>
-              <p class="anatomy-item-body">A gentle reminder of the linguistic discoveries that await you on every page.</p>
+              <span class="anatomy-item-title">Wordhound logo</span>
+              <p class="anatomy-item-body">A reminder of the new words you can sniff out, peeking out of your book when it&#x27;s closed.</p>
             </li>
             <li>
               <span class="anatomy-num">02</span>
@@ -167,31 +167,31 @@
         <div class="anatomy-scroll">
           <div class="anatomy-diagram">
             <div class="anatomy-diagram-frame">
-              <img src="bookmark-open.png" alt="An open bookmark, with a quote, lined space for words, binding holes and a margin column">
+              <img src="img/bookmark-anatomy.jpg" alt="A Wordhound bookmark: the hound at the top, a quote by Henry Hazlitt, ruled lines for words, three binding holes, a margin for marginal thoughts, and a rose edge">
               <div class="anatomy-col is-left">
-              <div class="anatomy-point" style="top:15%">
+              <div class="anatomy-point" style="top:14%;--reach:74px">
                 <span class="anatomy-point-num">2</span>
                 <span class="anatomy-point-text"><strong>Inspirational quote</strong>A different quote on every bookmark, from writers who understood the power of language.</span>
               </div>
-              <div class="anatomy-point" style="top:47%">
+              <div class="anatomy-point" style="top:47%;--reach:11px">
                 <span class="anatomy-point-num">4</span>
                 <span class="anatomy-point-text"><strong>Binding holes</strong>Three pre-punched holes, so your completed bookmark slots straight into your book of new words.</span>
               </div>
-              <div class="anatomy-point" style="top:79%">
+              <div class="anatomy-point" style="top:85%;--reach:5px">
                 <span class="anatomy-point-num">6</span>
                 <span class="anatomy-point-text"><strong>Marginal thoughts</strong>A column for the ideas that don&#x27;t fit elsewhere, obscured once the page is bound.</span>
               </div>
               </div>
               <div class="anatomy-col is-right">
-              <div class="anatomy-point" style="top:7%">
+              <div class="anatomy-point" style="top:4%;--reach:122px">
                 <span class="anatomy-point-num">1</span>
-                <span class="anatomy-point-text"><strong>Bookmark title</strong>A gentle reminder of the linguistic discoveries that await you on every page.</span>
+                <span class="anatomy-point-text"><strong>Wordhound logo</strong>A reminder of the new words you can sniff out, peeking out of your book when it&#x27;s closed.</span>
               </div>
-              <div class="anatomy-point" style="top:39%">
+              <div class="anatomy-point" style="top:39%;--reach:70px">
                 <span class="anatomy-point-num">3</span>
                 <span class="anatomy-point-text"><strong>Room for up to 20 definitions</strong>Front and back, for words and their meanings.</span>
               </div>
-              <div class="anatomy-point" style="top:71%">
+              <div class="anatomy-point" style="top:71%;--reach:70px">
                 <span class="anatomy-point-num">5</span>
                 <span class="anatomy-point-text"><strong>Refined writing surface</strong>High-quality 100 lb stock resists ink bleed and keeps your writing sharp.</span>
               </div>
@@ -219,7 +219,7 @@
       <div class="combined-right">
         <div class="inside-photos">
           <img src="hero-cover.jpg" alt="The black bookmark cover, with NEW WORDS in gold and three brass bindings" class="img-cover">
-          <img src="hero-bookmark.png" alt="A bookmark, with a quote, ruled lines for twenty words, and a margin for marginal thoughts" class="img-bookmark">
+          <img src="img/bookmark-anatomy.jpg" alt="A Wordhound bookmark with the hound at the top, a quote, ruled lines for words, binding holes and a rose edge" class="img-bookmark">
         </div>
       </div>
       <div class="materials-note">
@@ -506,44 +506,6 @@ window.addEventListener('resize', () => {
     moveQuotes(e.deltaX > 0 ? 1 : -1);
     setTimeout(() => { wheelLocked = false; }, 400);
   }, { passive: false });
-})();
-
-// The app-steps circle drops under gravity the first time it scrolls into view: it falls, bounces lower each time, then rolls to a stop in its place.
-(function () {
-  var btn = document.querySelector('.how-more');
-  if (!btn || !btn.animate || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  btn.style.visibility = 'hidden';            // hidden until the drop starts, so it never shows at rest and then jumps
-  function drop() {
-    var r = btn.getBoundingClientRect().width / 2;
-    var floating = getComputedStyle(btn).position !== 'static';
-    var X = floating ? -130 : 110;            // starts left of its place when it sits in the margin, right of it when it sits in the flow
-    var g = 3200, H = 300, e = 0.5, rollT = 0.7;    // gravity (px/s^2), drop height (px), bounce retention, roll time (s)
-    var fall = Math.sqrt(2 * H / g), segs = [], v = g * fall, air = fall;
-    while (v * e > 60) { v *= e; segs.push({ v: v, t0: air }); air += 2 * v / g; }
-    var dirx = X < 0 ? 1 : -1, vx = Math.abs(X) / (air + rollT / 2), total = air + rollT, frames = [];
-    for (var t = 0; t <= total + 1e-6; t += 1 / 60) {
-      var tt = Math.min(t, total), y = 0, x;
-      if (tt < fall) y = -H + 0.5 * g * tt * tt;
-      else if (tt < air) {
-        for (var i = 0; i < segs.length; i++) {
-          var s = segs[i], tau = tt - s.t0;
-          if (tau >= 0 && tau <= 2 * s.v / g) { y = -(s.v * tau - 0.5 * g * tau * tau); break; }
-        }
-      }
-      if (tt < air) x = X + dirx * vx * tt;
-      else { var u = tt - air; x = X + dirx * vx * (air + u - u * u / (2 * rollT)); }
-      var rot = x * (1 / r + 2 * Math.PI / Math.abs(X));    // rolling without slipping, plus one extra turn
-      frames.push({ transform: 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + rot.toFixed(4) + 'rad)', offset: Math.min(1, tt / total) });
-    }
-    frames[frames.length - 1].transform = 'translate(0,0) rotate(0rad)';
-    btn.style.visibility = '';
-    btn.animate(frames, { duration: total * 1000, easing: 'linear' });
-  }
-  var seen = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) { seen.disconnect(); drop(); }
-  }, { threshold: 0.6 });
-  seen.observe(btn);
 })();
 
 // How it works: the button adds the three app steps between Define and Collect, and flips its own wording.
