@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "words": [
   {
    "word": "abature",
@@ -154,7 +154,7 @@
   {
    "word": "ablution",
    "pos": "noun",
-   "definition": "Washing; the cleansing of one's body or a part of it, often as a religious ritual",
+   "definition": "Washing the body or part of it, especially as a religious rite; in the plural, one's daily wash",
    "origin": "From Late Latin *ablutio* \"a washing away\", from Latin *abluere* \"to wash off\", from *ab-* \"away\" + *lavere* \"to wash\". First known use: 1533.",
    "ipa": "əˈbluʃən",
    "say": "uh-BLOO-shun",
@@ -484,7 +484,7 @@
   {
    "word": "acerbic",
    "pos": "adjective",
-   "definition": "Biting; sharply critical or sarcastic in tone or manner",
+   "definition": "Sharply critical or sarcastic in tone; also, sour or bitter to the taste",
    "origin": "From Latin *acerbus* \"sour, bitter, harsh\" + *-ic*. First known use: 1865.",
    "ipa": "əˈsərbɪk",
    "say": "uh-SUR-bik",
@@ -934,7 +934,7 @@
   {
    "word": "aggiornamento",
    "pos": "noun",
-   "definition": "Modernization; the process of bringing something, especially church doctrine, up to date",
+   "definition": "Modernization, especially the updating of Roman Catholic teaching and practice begun at the Second Vatican Council",
    "origin": "From Italian *aggiornamento*, from *aggiornare* \"to update\", formed from *a-* \"to\" and *giorno* \"day\". First known use: 1962.",
    "ipa": "əˌdʒɔrnəˈmɛntoʊ",
    "say": "uh-jor-nuh-MEN-toh",
@@ -11989,7 +11989,7 @@
   {
    "word": "dolour",
    "pos": "noun",
-   "definition": "Deep sorrow, grief, or anguish",
+   "definition": "Grief or anguish; sorrow so deep it feels like pain",
    "origin": "From Anglo-French *dolour*, from Latin *dolor* \"pain, grief\", from *dolere* \"to grieve\". First known use: 14th century.",
    "ipa": "ˈdoʊlər",
    "say": "DOH-lur",
@@ -14809,7 +14809,7 @@
   {
    "word": "evanescence",
    "pos": "noun",
-   "definition": "The quality of fading quickly; fleeting impermanence",
+   "definition": "The quality of vanishing quickly, as mist or a dream does; also, the act of fading from sight",
    "origin": "From Medieval Latin *evanescentia*, or from *evanescent* + *-ence*. First known use: 1751.",
    "ipa": "ˌɛvəˈnɛsəns",
    "say": "ev-uh-NESS-unce",
@@ -16395,7 +16395,7 @@
   {
    "word": "flinders",
    "pos": "noun",
-   "definition": "Small pieces or splinters; fragments",
+   "definition": "Splinters and fragments, the pieces left when something is smashed",
    "origin": "From Middle English *flendris*, probably of Scandinavian origin; compare Norwegian *flindra* \"splinter\". First known use: 15th century.",
    "ipa": "ˈflɪndərz",
    "say": "FLIN-durz",
@@ -21564,7 +21564,7 @@
   {
    "word": "impuissance",
    "pos": "noun",
-   "definition": "Weakness; powerlessness",
+   "definition": "Powerlessness; a weakness that leaves someone unable to act or to have any effect",
    "origin": "From Middle French *impuissance* \"powerlessness\", from *in-* \"not\" + *puissance* \"power\". First known use: 15th century.",
    "ipa": "ɪmˈpwɪsəns",
    "say": "im-PWISS-unce",
@@ -34586,7 +34586,7 @@
   {
    "word": "rhadamanthine",
    "pos": "adjective",
-   "definition": "Rigorously strict and just",
+   "definition": "Strictly and inflexibly just, never swayed by mercy or favour",
    "origin": "From *Rhadamanthus*, a figure of Greek myth, + *-ine*. First known use: 1659.",
    "ipa": "ˌrædəˈmænθən",
    "say": "rad-uh-MAN-thin",
@@ -36288,7 +36288,7 @@
   {
    "word": "shoogly",
    "pos": "adjective",
-   "definition": "Shaky, wobbly, and unsteady; Scottish",
+   "definition": "Wobbly and unsteady, like a chair with a loose leg; also, of a person, giddy or shaky on their feet",
    "origin": null,
    "ipa": "ˈʃugli",
    "say": "SHOO-glee",
@@ -42100,7 +42100,7 @@
   {
    "word": "whisht",
    "pos": "interjection",
-   "definition": "Hush; be quiet; mainly Irish and Scottish",
+   "definition": "Hush, be quiet; also, a sound made to calm cattle or sheep, and as a verb, to fall silent",
    "origin": "From Middle English *whist*, of imitative origin. First known use: 14th century.",
    "ipa": "ˈwɪʃt",
    "say": "WISHT",
