@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 6,
  "words": [
   {
    "word": "abature",
@@ -1294,7 +1294,7 @@
   {
    "word": "alexipharmic",
    "pos": "noun",
-   "definition": "An antidote; a remedy that protects against poison or infection",
+   "definition": "An antidote; also, a remedy taken in advance to ward off poison or infection",
    "origin": "From obsolete *alexipharmac* \"antidote\" + *-ic*, from Greek *alexein* \"to ward off\" + *pharmakon* \"poison, drug\".",
    "ipa": "əˌlɛksəˈfɑrmɪk",
    "say": "uh-lek-sih-FAR-mik",
@@ -20503,7 +20503,7 @@
   {
    "word": "hough",
    "pos": "verb",
-   "definition": "To hamstring; to cripple or disable; as a noun, the hock of an animal's hind leg",
+   "definition": "To cripple a person or animal by cutting the tendons behind the knee; as a noun, the hock of a four-legged animal's hind leg, or the hollow behind a person's knee",
    "origin": "From Old English *hoh* \"heel\", the verb meaning to hamstring.",
    "ipa": "hɑk",
    "say": "HOK",
@@ -33746,7 +33746,7 @@
   {
    "word": "rantipole",
    "pos": "noun",
-   "definition": "A wild, unruly, romping young person; also, a rakish one",
+   "definition": "An unruly young person with no regard for manners; also, a rakish one",
    "origin": "From *ranty* \"wild\" + *pole* \"head\".",
    "ipa": "ˈræntɪˌpoʊl",
    "say": "RAN-tih-pohl",
@@ -39340,7 +39340,7 @@
   {
    "word": "tohubohu",
    "pos": "noun",
-   "definition": "Chaos and utter confusion",
+   "definition": "Utter chaos; a confusion so complete that nothing has form or order",
    "origin": "From Hebrew *tohu wa-bhohu* \"formless and empty\".",
    "ipa": "ˌtoʊhuˈboʊhu",
    "say": "toh-hoo-BOH-hoo",
