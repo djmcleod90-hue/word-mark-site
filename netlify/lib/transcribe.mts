@@ -4,6 +4,12 @@ import Anthropic from "@anthropic-ai/sdk";
 
 export interface Entry { word: string; definition: string }
 
+/** A stretch of the transcription whose handwriting was hard to read, with the other ways it could be read. */
+export interface Unsure { text: string; alternatives: string[] }
+
+/** An entry as read, with the parts the reading isn't sure of. */
+export interface ReadEntry extends Entry { unsure: Unsure[] }
+
 /** Which model reads cards. Change READING_MODEL in Netlify's settings to switch, no app update needed. */
 export const readingModel = () => process.env.READING_MODEL || "claude-haiku-4-5";
 
@@ -18,7 +24,9 @@ Transcribe exactly what is written. Do not improve, complete or replace the writ
 
 The words being learned are often rare, archaic, obsolete or slang, and many are not in modern dictionaries. Never change a word into a more common or familiar word that looks similar — if the letters spell an unusual word, write those letters, even if you don't recognise it. For example, if "beazel" is written, write "beazel", not "bezel". Only change a letter when the handwriting itself clearly shows a different one.
 
-A rough reading from the phone's text recognition is included only as a hint for letters you can't make out. If something is illegible, give your best reading.`;
+A rough reading from the phone's text recognition is included only as a hint for letters you can't make out. If something is illegible, give your best reading.
+
+For each entry, list in "unsure" every word you could not read with confidence because the handwriting itself is unclear: smudged, cramped, crossed out, cut off or ambiguous letters. Give the word exactly as you wrote it in the entry, and in "alternatives" up to three other ways the handwriting could reasonably be read. Do not list a word only because it is rare or unfamiliar: a clearly written word you don't recognise is not unsure. Most entries have nothing unsure; then give an empty list.`;
 
 const SCHEMA = {
   type: "object",
@@ -30,8 +38,20 @@ const SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["word", "definition"],
-        properties: { word: { type: "string" }, definition: { type: "string" } },
+        required: ["word", "definition", "unsure"],
+        properties: {
+          word: { type: "string" },
+          definition: { type: "string" },
+          unsure: {
+            type: "array",
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: ["text", "alternatives"],
+              properties: { text: { type: "string" }, alternatives: { type: "array", items: { type: "string" } } },
+            },
+          },
+        },
       },
     },
   },
@@ -39,7 +59,31 @@ const SCHEMA = {
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from Netlify's environment
 
-export async function transcribe(jpegBase64: string, draft: Entry[]): Promise<{ entries: Entry[]; model: string; costCents: number }> {
+/** Tidies the model's entries. An unsure word must appear in its entry as written, and its alternatives must
+ *  differ from it; anything else is dropped, so the app never tags text that isn't there. */
+export function cleanEntries(raw: unknown): ReadEntry[] {
+  const list = Array.isArray((raw as { entries?: unknown })?.entries) ? (raw as { entries: any[] }).entries : [];
+  return list
+    .map((e) => {
+      const word = String(e?.word ?? "").replace(/^[\s:]+|[\s:]+$/g, "");
+      const definition = String(e?.definition ?? "").trim();
+      const seen = new Set<string>();
+      const unsure: Unsure[] = (Array.isArray(e?.unsure) ? e.unsure : [])
+        .map((u: any) => {
+          const text = String(u?.text ?? "").trim();
+          const alternatives = (Array.isArray(u?.alternatives) ? u.alternatives : [])
+            .map((a: unknown) => String(a ?? "").trim())
+            .filter((a: string, i: number, all: string[]) => a && a.toLowerCase() !== text.toLowerCase() && all.indexOf(a) === i)
+            .slice(0, 3);
+          return { text, alternatives };
+        })
+        .filter((u: Unsure) => u.text && (word.includes(u.text) || definition.includes(u.text)) && !seen.has(u.text) && seen.add(u.text));
+      return { word, definition, unsure };
+    })
+    .filter((e) => e.word || e.definition);
+}
+
+export async function transcribe(jpegBase64: string, draft: Entry[]): Promise<{ entries: ReadEntry[]; model: string; costCents: number }> {
   const model = readingModel();
   let hint = "The phone's rough reading, in order (may have missing, merged or misread entries):\n";
   draft.slice(0, 30).forEach((e, i) => { hint += `${i + 1}. ${e.word.slice(0, 80)}: ${e.definition.slice(0, 400)}\n`; });
@@ -70,10 +114,7 @@ export async function transcribe(jpegBase64: string, draft: Entry[]): Promise<{ 
       const response = await client.messages.create(request as Anthropic.MessageCreateParamsNonStreaming);
       if (response.stop_reason === "refusal") throw new Error("Request declined");
       const text = response.content.find((b) => b.type === "text");
-      const parsed = JSON.parse(text?.type === "text" ? text.text : "") as { entries?: Entry[] };
-      const entries = (parsed.entries ?? [])
-        .map((e) => ({ word: String(e.word ?? "").replace(/^[\s:]+|[\s:]+$/g, ""), definition: String(e.definition ?? "").trim() }))
-        .filter((e) => e.word || e.definition);
+      const entries = cleanEntries(JSON.parse(text?.type === "text" ? text.text : ""));
       if (entries.length === 0) throw new Error("No entries in reply");
       const [inPrice, outPrice] = PRICES[model] ?? [0, 0];
       const costCents = ((response.usage.input_tokens * inPrice + response.usage.output_tokens * outPrice) / 1_000_000) * 100;
